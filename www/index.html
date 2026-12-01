@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#991b1b" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TÂM ĐIỂM" />
+  <title>TÂM ĐIỂM — Tổng Hợp Báo Chí Chính Thống Việt Nam</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <style>
+    :root {
+      --font-serif: "Playfair Display", "Merriweather", "Noto Serif", "Times New Roman", Times, Georgia, serif;
+      --font-body: "Merriweather", "Noto Serif", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --bg-page: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-muted: #f3f1ec;
+      --text-primary: #141413;
+      --text-secondary: #4b4a46;
+      --text-muted: #76746e;
+      --border-color: #e4e1d8;
+      --border-strong: #1c1b18;
+      --accent: #991b1b;
+      --accent-hover: #7f1d1d;
+      --accent-soft: #fef2f2;
+      --ticker-bg: #18181b;
+      --ticker-text: #fafafa;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.08);
+      --radius: 6px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0f1115;
+      --bg-surface: #171a21;
+      --bg-muted: #20242e;
+      --text-primary: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #2a303c;
+      --border-strong: #475569;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --ticker-bg: #090a0d;
+      --ticker-text: #f8fafc;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.35);
+      --shadow-md: 0 12px 28px -5px rgba(0,0,0,0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      transition: background-color 0.2s, color 0.2s;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Top Status & Ticker */
+    .top-bar {
+      background: var(--ticker-bg);
+      color: var(--ticker-text);
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 4px 0;
+    }
+    .live-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 2s infinite;
+    }
+    .pulse-dot.offline { background: #f59e0b; animation: none; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    .badge-pill {
+      background: rgba(255,255,255,0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .badge-pill.accent { background: var(--accent); color: #fff; }
+
+    .ticker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 0;
+      font-size: 13px;
+    }
+    .ticker-label {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-item {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .ticker-item:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Masthead */
+    .masthead {
+      background: var(--bg-surface);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 16px 0 12px;
+    }
+    .masthead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.05;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--bg-muted); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    /* Progress bar for 5-min auto update */
+    .refresh-bar {
+      width: 100%;
+      height: 3px;
+      background: var(--bg-muted);
+      overflow: hidden;
+    }
+    .refresh-progress {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transition: width 1s linear;
+    }
+
+    /* Navigation & Filters */
+    .nav-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+    .cat-list {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .cat-list::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cat-btn:hover { background: var(--bg-muted); color: var(--text-primary); }
+    .cat-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    @media (min-width: 900px) {
+      .filter-controls { width: auto; }
+    }
+    .search-box, .source-select {
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      background: var(--bg-muted);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box { flex: 1; min-width: 180px; }
+    .search-box:focus, .source-select:focus {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+    }
+
+    /* Source Chips Strip */
+    .sources-strip {
+      background: var(--bg-muted);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 0;
+    }
+    .sources-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sources-scroll::-webkit-scrollbar { display: none; }
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    .source-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .source-count {
+      font-size: 11px;
+      background: var(--bg-muted);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--text-muted);
+    }
+
+    /* Main Grid Layout */
+    .main-content { padding: 20px 0 48px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.65fr 1fr 0.85fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-muted);
+      overflow: hidden;
+    }
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(17, 24, 39, 0.86);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      backdrop-filter: blur(4px);
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .source-tag {
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 800;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+    .hero-title:hover { color: var(--accent); }
+    .hero-excerpt {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sub-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .sub-thumb {
+      width: 96px;
+      height: 72px;
+      border-radius: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--bg-muted);
+    }
+    .sub-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      margin-top: 3px;
+    }
+    .sub-title:hover { color: var(--accent); }
+
+    /* Trending Sidebar */
+    .sidebar-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .section-heading {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rank-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .rank-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .rank-num {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent);
+      min-width: 24px;
+    }
+    .rank-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .rank-title:hover { color: var(--accent); }
+
+    /* News Feed Grid */
+    .feed-header {
+      margin-top: 26px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .card-title:hover { color: var(--accent); }
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .link-direct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .link-direct:hover { text-decoration: underline; }
+
+    /* Reader Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      backdrop-filter: blur(3px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45);
+    }
+    .modal-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-muted);
+    }
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+      line-height: 1.75;
+    }
+    .reader-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 10px 0 14px;
+    }
+    .reader-cover {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+    .reader-content {
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .url-box {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      font-size: 12.5px;
+      word-break: break-all;
+    }
+    .comment-box {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+    .comment-item {
+      padding: 10px 12px;
+      background: var(--bg-muted);
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-surface);
+      border-top: 2px solid var(--border-strong);
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .dir-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      background: var(--bg-page);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .dir-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #18181b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 200;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-muted) 25%, var(--border-color) 50%, var(--bg-muted) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 6px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Status Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="live-status">
+        <span class="pulse-dot" id="netDot"></span>
+        <span id="netStatusText">Đang kết nối 16+ báo chính thống</span>
+        <span class="badge-pill accent">Lọc ≤ 3 ngày</span>
+        <span class="badge-pill" id="lastSyncText">Chưa đồng bộ</span>
+      </div>
+      <div class="live-status">
+        <span>Tự cập nhật sau: <strong id="countdownText" style="font-family:var(--font-mono)">05:00</strong></span>
+        <button class="btn btn-sm" id="btnRefreshNow" style="background:#27272a;color:#fff;border-color:#3f3f46;">↻ Làm mới ngay</button>
+      </div>
+    </div>
+  </div>
+  <div class="refresh-bar"><div class="refresh-progress" id="refreshProgress"></div></div>
+
+  <!-- Breaking News Ticker -->
+  <div class="ticker-wrap">
+    <div class="container" style="display:flex;align-items:center;gap:10px;width:100%;">
+      <span class="ticker-label">Tin Mới Nhất</span>
+      <div class="ticker-item" id="tickerText">Đang tải luồng tin trực tiếp từ các cơ quan báo chí Việt Nam...</div>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="container masthead-top">
+      <div class="brand-block">
+        <div class="brand-title">TÂM ĐIỂM <span style="font-size:13px;font-family:var(--font-sans);background:var(--accent);color:#fff;padding:3px 8px;border-radius:4px;font-weight:700;">LIVE RSS</span></div>
+        <div class="brand-tag" id="todayDateText">Tổng hợp báo chí chính thống Việt Nam • Cập nhật mỗi 5 phút</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="btnBookmarks">🔖 Đã lưu (<span id="bookmarkCount">0</span>)</button>
+        <button class="btn" id="btnManageSources">📰 Nguồn báo (16)</button>
+        <button class="btn" id="btnThemeToggle">🌙 Giao diện tối</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation -->
+  <nav class="nav-bar">
+    <div class="container nav-inner">
+      <div class="cat-list" id="categoryTabs">
+        <button class="cat-btn active" data-cat="Tất cả">Tất cả</button>
+        <button class="cat-btn" data-cat="Thời sự">Thời sự - Chính trị</button>
+        <button class="cat-btn" data-cat="Kinh tế">Kinh tế - Tài chính</button>
+        <button class="cat-btn" data-cat="Thế giới">Thế giới</button>
+        <button class="cat-btn" data-cat="Pháp luật">Pháp luật</button>
+        <button class="cat-btn" data-cat="Công nghệ">Khoa học - Công nghệ</button>
+        <button class="cat-btn" data-cat="Xã hội">Đời sống - Sức khỏe</button>
+        <button class="cat-btn" data-cat="Thể thao">Thể thao</button>
+      </div>
+
+      <div class="filter-controls">
+        <select class="source-select" id="sourceSelect" aria-label="Chọn đầu báo">
+          <option value="ALL">Tất cả đầu báo chính thống</option>
+        </select>
+        <input type="search" class="search-box" id="searchInput" placeholder="Tìm tiêu đề, từ khóa, tên báo..." />
+      </div>
+    </div>
+  </nav>
+
+  <!-- Quick Source Chips -->
+  <div class="sources-strip">
+    <div class="container">
+      <div class="sources-scroll" id="sourceChips"></div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <div id="loadingSkeleton" class="hero-grid">
+      <div class="skeleton" style="height:380px;"></div>
+      <div class="skeleton" style="height:380px;"></div>
+      <div class="skeleton" style="height:380px;"></div>
+    </div>
+
+    <section class="hero-grid" id="heroSection" style="display:none;"></section>
+
+    <div class="feed-header">
+      <h2 class="section-heading" style="margin:0;border:none;padding:0;" id="feedHeading">Dòng chảy tin tức mới nhất (≤ 3 ngày)</h2>
+      <span style="font-size:12.5px;color:var(--text-muted);" id="articleStats">Đang tổng hợp...</span>
+    </div>
+
+    <section class="news-grid" id="newsGrid"></section>
+  </main>
+
+  <!-- Footer Directory -->
+  <footer class="footer">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <strong style="font-size:15px;color:var(--text-primary);">TÂM ĐIỂM — Cổng Tổng Hợp Báo Chí Chính Thống Việt Nam</strong>
+          <p style="margin-top:4px;">Tự động đồng bộ RSS mỗi 5 phút • Tự động loại bỏ tin cũ quá 3 ngày • Bấm vào tiêu đề để đọc nhanh hoặc mở thẳng trang báo gốc.</p>
+        </div>
+        <span class="badge-pill" style="background:var(--bg-muted);color:var(--text-primary);">Phiên bản App Android / PWA</span>
+      </div>
+      <div class="directory-grid" id="footerDirectory"></div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="readerModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="source-tag" id="modalSource">NGUỒN BÁO</span>
+          <span style="font-size:12px;color:var(--text-muted);" id="modalTime"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="btn btn-sm" id="btnFontMinus" title="Giảm cỡ chữ">A-</button>
+          <button class="btn btn-sm" id="btnFontPlus" title="Tăng cỡ chữ">A+</button>
+          <button class="btn btn-sm" id="btnModalBookmark">🔖 Lưu</button>
+          <button class="btn btn-sm btn-primary" id="btnCloseModal">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <h1 class="reader-title" id="modalTitle"></h1>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <a id="modalOriginalBtn" href="https://vnexpress.net" target="_blank" rel="noopener noreferrer" class="btn btn-primary">↗ Đọc toàn văn trên trang báo gốc</a>
+          <button class="btn" id="btnCopyLink">📋 Sao chép liên kết gốc</button>
+        </div>
+        <img id="modalImage" class="reader-cover" src="" alt="" style="display:none;" />
+        <div class="reader-content" id="modalContent"></div>
+        <div class="url-box">
+          <strong>Đường dẫn bài gốc chính thống:</strong><br/>
+          <a id="modalRawUrl" href="https://vnexpress.net" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;"></a>
+        </div>
+
+        <div class="comment-box">
+          <h3 style="font-size:15px;margin-bottom:8px;">Ghi chú & Bình luận cá nhân</h3>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="commentInput" class="search-box" placeholder="Viết ghi chú cho bài báo này..." />
+            <button class="btn btn-primary" id="btnAddComment">Gửi</button>
+          </div>
+          <div id="commentList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sources List Modal -->
+  <div class="modal-backdrop" id="sourcesModal">
+    <div class="modal-dialog" style="max-width:680px;">
+      <div class="modal-header">
+        <strong>Danh sách 16 Cơ quan Báo chí Chính thống Việt Nam</strong>
+        <button class="btn btn-sm btn-primary" id="btnCloseSources">✕ Đóng</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px;">
+          Ứng dụng kết nối trực tiếp tới luồng RSS chính thức của các cơ quan báo chí được cấp phép tại Việt Nam. Bấm vào từng báo để lọc tin hoặc mở trang chủ chính thức.
+        </p>
+        <div id="sourcesStatusList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // DANH SÁCH ĐẦY ĐỦ CÁC BÁO CHÍNH THỐNG VIỆT NAM (RSS CHÍNH THỨC)
+    // =========================================================================
+    const OFFICIAL_SOURCES = [
+      { id: 'baochinhphu', name: 'Báo Điện tử Chính phủ', home: 'https://baochinhphu.vn', rss: 'https://baochinhphu.vn/tin-moi.rss', cat: 'Thời sự' },
+      { id: 'nhandan', name: 'Báo Nhân Dân', home: 'https://nhandan.vn', rss: 'https://nhandan.vn/rss/home.rss', cat: 'Thời sự' },
+      { id: 'vietnamplus', name: 'VietnamPlus (TTXVN)', home: 'https://www.vietnamplus.vn', rss: 'https://www.vietnamplus.vn/rss/home.rss', cat: 'Thời sự' },
+      { id: 'vtv', name: 'VTV News (Đài THVN)', home: 'https://vtv.vn', rss: 'https://vtv.vn/tin-moi.rss', cat: 'Thời sự' },
+      { id: 'vov', name: 'VOV (Đài Tiếng nói VN)', home: 'https://vov.vn', rss: 'https://vov.vn/rss/home.rss', cat: 'Thời sự' },
+      { id: 'qdnd', name: 'Báo Quân đội nhân dân', home: 'https://www.qdnd.vn', rss: 'https://www.qdnd.vn/rss/tin-tuc.rss', cat: 'Thời sự' },
+      { id: 'cand', name: 'Báo Công an nhân dân', home: 'https://cand.com.vn', rss: 'https://cand.com.vn/rss/trang-chu/', cat: 'Pháp luật' },
+      { id: 'vnexpress', name: 'VnExpress', home: 'https://vnexpress.net', rss: 'https://vnexpress.net/rss/tin-moi-nhat.rss', cat: 'Thời sự' },
+      { id: 'tuoitre', name: 'Báo Tuổi Trẻ', home: 'https://tuoitre.vn', rss: 'https://tuoitre.vn/rss/tin-moi-nhat.rss', cat: 'Thời sự' },
+      { id: 'thanhnien', name: 'Báo Thanh Niên', home: 'https://thanhnien.vn', rss: 'https://thanhnien.vn/rss/home.rss', cat: 'Xã hội' },
+      { id: 'dantri', name: 'Báo Dân Trí', home: 'https://dantri.com.vn', rss: 'https://dantri.com.vn/rss/home.rss', cat: 'Xã hội' },
+      { id: 'vietnamnet', name: 'Báo VietNamNet', home: 'https://vietnamnet.vn', rss: 'https://vietnamnet.vn/rss/tin-moi-nhat.rss', cat: 'Thời sự' },
+      { id: 'nld', name: 'Báo Người Lao Động', home: 'https://nld.com.vn', rss: 'https://nld.com.vn/rss/home.rss', cat: 'Kinh tế' },
+      { id: 'laodong', name: 'Báo Lao Động', home: 'https://laodong.vn', rss: 'https://laodong.vn/rss/home.rss', cat: 'Xã hội' },
+      { id: 'tienphong', name: 'Báo Tiền Phong', home: 'https://tienphong.vn', rss: 'https://tienphong.vn/rss/home.rss', cat: 'Xã hội' },
+      { id: 'cafef', name: 'CafeF (Kinh tế - Tài chính)', home: 'https://cafef.vn', rss: 'https://cafef.vn/trang-chu.rss', cat: 'Kinh tế' }
+    ];
+
+    const MAX_ARTICLE_AGE_MS = 3 * 24 * 60 * 60 * 1000; // 3 ngày
+    const REFRESH_INTERVAL_SEC = 300; // 5 phút = 300 giây
+
+    let state = {
+      articles: [],
+      sourceStats: {},
+      selectedCat: 'Tất cả',
+      selectedSource: 'ALL',
+      searchQuery: '',
+      onlyBookmarks: false,
+      bookmarks: JSON.parse(localStorage.getItem('td_bookmarks_v2') || '[]'),
+      comments: JSON.parse(localStorage.getItem('td_comments_v2') || '{}'),
+      currentArticle: null,
+      fontSize: 16.5,
+      countdown: REFRESH_INTERVAL_SEC,
+      tickerIndex: 0
+    };
+
+    // =========================================================================
+    // TIỆN ÍCH CHUẨN HÓA URL, THỜI GIAN & PHÂN LOẠI CHUYÊN MỤC
+    // =========================================================================
+    function normalizeArticleUrl(rawUrl, fallbackHome) {
+      if (!rawUrl) return fallbackHome || 'https://vnexpress.net';
+      let clean = String(rawUrl).trim().replace(/^<!\[CDATA\[|\]\]>$/g, '').trim();
+      if (!clean || clean === '#' || clean.startsWith('javascript:')) {
+        return fallbackHome || 'https://vnexpress.net';
+      }
+      if (clean.startsWith('//')) clean = 'https:' + clean;
+      if (clean.startsWith('/') && fallbackHome) {
+        clean = fallbackHome.replace(/\/$/, '') + clean;
+      }
+      if (!/^https?:\/\//i.test(clean)) {
+        clean = (fallbackHome ? fallbackHome.replace(/\/$/, '') + '/' : 'https://') + clean.replace(/^\/+/, '');
+      }
+      return clean;
+    }
+
+    function extractXmlItemLink(item, fallbackHome) {
+      const linkEl = item.querySelector('link');
+      if (linkEl) {
+        const hrefAttr = linkEl.getAttribute('href');
+        if (hrefAttr && hrefAttr.trim()) return normalizeArticleUrl(hrefAttr, fallbackHome);
+        if (linkEl.textContent && linkEl.textContent.trim()) return normalizeArticleUrl(linkEl.textContent, fallbackHome);
+        if (linkEl.nextSibling && linkEl.nextSibling.nodeValue && linkEl.nextSibling.nodeValue.trim()) {
+          return normalizeArticleUrl(linkEl.nextSibling.nodeValue, fallbackHome);
+        }
+      }
+      const guidEl = item.querySelector('guid');
+      if (guidEl && /^https?:\/\//i.test(guidEl.textContent.trim())) {
+        return normalizeArticleUrl(guidEl.textContent, fallbackHome);
+      }
+      return fallbackHome;
+    }
+
+    function extractImageFromItem(item, descHtml) {
+      const enclosure = item.querySelector('enclosure[url]');
+      if (enclosure) return enclosure.getAttribute('url');
+      const mediaContent = item.getElementsByTagNameNS('*', 'content')[0] || item.querySelector('media\\:content, thumbnail');
+      if (mediaContent && mediaContent.getAttribute('url')) return mediaContent.getAttribute('url');
+      const imgMatch = (descHtml || '').match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (imgMatch && imgMatch[1]) return imgMatch[1];
+      return '';
+    }
+
+    function stripHtml(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html || '';
+      return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function classifyCategory(title, desc, defaultCat) {
+      const text = (title + ' ' + desc).toLowerCase();
+      if (/chứng khoán|ngân hàng|lãi suất|tỷ giá|xuất khẩu|gdp|doanh nghiệp|bất động sản|đầu tư|giá vàng|xăng dầu|kinh tế/.test(text)) return 'Kinh tế';
+      if (/công nghệ|ai |trí tuệ nhân tạo|chip|bán dẫn|khoa học|không gian|chuyển đổi số|apple|google|samsung|viễn thông/.test(text)) return 'Công nghệ';
+      if (/bóng đá|v-league|world cup|olympic|quần vợt|thể thao|hlv|đội tuyển|sea games|giải đấu/.test(text)) return 'Thể thao';
+      if (/công an|khởi tố|bắt tạm giam|xét xử|tòa án|viện kiểm sát|pháp luật|lừa đảo|ma túy|tham nhũng/.test(text)) return 'Pháp luật';
+      if (/mỹ |trung quốc|nga |ukraine|liên hợp quốc|asean|châu âu|nhật bản|hàn quốc|trung đông|quốc tế|thế giới/.test(text)) return 'Thế giới';
+      if (/y tế|bệnh viện|bác sĩ|giáo dục|học sinh|sinh viên|môi trường|giao thông|đời sống|sức khỏe|du lịch/.test(text)) return 'Xã hội';
+      if (/chính phủ|thủ tướng|quốc hội|bộ chính trị|tổng bí thư|chủ tịch nước|chính trị|nghị quyết|bộ trưởng/.test(text)) return 'Thời sự';
+      return defaultCat || 'Thời sự';
+    }
+
+    function formatRelativeTime(ts) {
+      const diff = Math.max(0, Date.now() - ts);
+      const mins = Math.floor(diff / 60000);
+      if (mins < 1) return 'Vừa xong';
+      if (mins < 60) return `${mins} phút trước`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return `${hours} giờ trước`;
+      const days = Math.floor(hours / 24);
+      return `${days} ngày trước`;
+    }
+
+    function isWithinMaxAge(ts) {
+      if (!ts || isNaN(ts)) return false;
+      const now = Date.now();
+      return (now - ts) <= MAX_ARTICLE_AGE_MS && ts <= (now + 3600000);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // =========================================================================
+    // ĐA TẦNG LẤY DỮ LIỆU RSS (TRỰC TIẾP + PROXY DỰ PHÒNG)
+    // =========================================================================
+    async function fetchWithTimeout(url, ms = 9000) {
+      const ctrl = new AbortController();
+      const id = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(id);
+        return res;
+      } catch (e) {
+        clearTimeout(id);
+        throw e;
+      }
+    }
+
+    function parseXmlFeed(xmlText, source) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, 'text/xml');
+      if (doc.querySelector('parsererror')) return [];
+      const items = Array.from(doc.querySelectorAll('item, entry'));
+      const results = [];
+      for (const item of items) {
+        const title = stripHtml(item.querySelector('title')?.textContent || '');
+        if (!title) continue;
+        const pubRaw = item.querySelector('pubDate, published, updated')?.textContent || '';
+        const pubTs = pubRaw ? Date.parse(pubRaw) : Date.now();
+        if (!isWithinMaxAge(pubTs)) continue;
+
+        const descRaw = item.querySelector('description, summary, content')?.textContent || '';
+        const cleanDesc = stripHtml(descRaw);
+        const link = extractXmlItemLink(item, source.home);
+        const image = extractImageFromItem(item, descRaw);
+        const category = classifyCategory(title, cleanDesc, source.cat);
+
+        results.push({
+          id: btoa(unescape(encodeURIComponent(link))).slice(0, 28),
+          title,
+          description: cleanDesc || 'Nhấn vào bài viết để xem nội dung chi tiết hoặc mở trực tiếp trên trang báo điện tử chính thống.',
+          link,
+          image,
+          pubTs,
+          sourceId: source.id,
+          sourceName: source.name,
+          sourceHome: source.home,
+          category
+        });
+      }
+      return results;
+    }
+
+    async function fetchSingleSource(source) {
+      // Layer 1: Direct fetch (works natively inside Android APK WebView without CORS limits)
+      try {
+        const res = await fetchWithTimeout(source.rss, 6500);
+        if (res.ok) {
+          const text = await res.text();
+          const parsed = parseXmlFeed(text, source);
+          if (parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+
+      // Layer 2: AllOrigins Raw Proxy
+      try {
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(source.rss)}`;
+        const res = await fetchWithTimeout(proxyUrl, 8500);
+        if (res.ok) {
+          const text = await res.text();
+          const parsed = parseXmlFeed(text, source);
+          if (parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+
+      // Layer 3: rss2json API fallback
+      try {
+        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(source.rss)}`;
+        const res = await fetchWithTimeout(apiUrl, 8500);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.items)) {
+            return data.items
+              .map(it => {
+                const pubTs = it.pubDate ? Date.parse(it.pubDate.replace(' ', 'T') + 'Z') : Date.now();
+                const cleanDesc = stripHtml(it.description || it.content || '');
+                const link = normalizeArticleUrl(it.link, source.home);
+                return {
+                  id: btoa(unescape(encodeURIComponent(link))).slice(0, 28),
+                  title: stripHtml(it.title || ''),
+                  description: cleanDesc,
+                  link,
+                  image: it.thumbnail || extractImageFromItem({ querySelector: () => null, getElementsByTagNameNS: () => [] }, it.description || ''),
+                  pubTs,
+                  sourceId: source.id,
+                  sourceName: source.name,
+                  sourceHome: source.home,
+                  category: classifyCategory(it.title || '', cleanDesc, source.cat)
+                };
+              })
+              .filter(a => a.title && isWithinMaxAge(a.pubTs));
+          }
+        }
+      } catch (_) {}
+
+      return [];
+    }
+
+    async function syncAllFeeds(manual = false) {
+      if (manual) showToast('Đang đồng bộ tin mới từ 16 cơ quan báo chí...');
+      const settled = await Promise.allSettled(OFFICIAL_SOURCES.map(src => fetchSingleSource(src)));
+
+      const mapByLink = new Map();
+      const stats = {};
+
+      settled.forEach((res, idx) => {
+        const src = OFFICIAL_SOURCES[idx];
+        const list = res.status === 'fulfilled' ? res.value : [];
+        stats[src.id] = list.length;
+        list.forEach(art => {
+          if (isWithinMaxAge(art.pubTs) && !mapByLink.has(art.link)) {
+            mapByLink.set(art.link, art);
+          }
+        });
+      });
+
+      let merged = Array.from(mapByLink.values()).sort((a, b) => b.pubTs - a.pubTs);
+
+      if (merged.length > 0) {
+        state.articles = merged;
+        state.sourceStats = stats;
+        localStorage.setItem('td_cached_articles_v3', JSON.stringify(merged.slice(0, 250)));
+        localStorage.setItem('td_cached_stats_v3', JSON.stringify(stats));
+        localStorage.setItem('td_last_sync_v3', String(Date.now()));
+      } else {
+        // Fallback to cached articles within 3 days if offline
+        const cached = JSON.parse(localStorage.getItem('td_cached_articles_v3') || '[]').filter(a => isWithinMaxAge(a.pubTs));
+        if (cached.length > 0) {
+          state.articles = cached;
+          state.sourceStats = JSON.parse(localStorage.getItem('td_cached_stats_v3') || '{}');
+        }
+      }
+
+      updateNetworkUI();
+      renderSourceSelectors();
+      renderArticles();
+      state.countdown = REFRESH_INTERVAL_SEC;
+      if (manual) showToast(`Đã cập nhật ${state.articles.length} bài viết mới nhất (≤ 3 ngày)`);
+    }
+
+    function updateNetworkUI() {
+      const online = navigator.onLine;
+      const dot = document.getElementById('netDot');
+      const netText = document.getElementById('netStatusText');
+      const activeSourcesCount = Object.values(state.sourceStats).filter(n => n > 0).length;
+
+      if (online) {
+        dot.classList.remove('offline');
+        netText.textContent = `Trực tuyến • ${activeSourcesCount || OFFICIAL_SOURCES.length}/${OFFICIAL_SOURCES.length} báo đang hoạt động`;
+      } else {
+        dot.classList.add('offline');
+        netText.textContent = 'Ngoại tuyến • Đang đọc tin đã lưu trong 3 ngày';
+      }
+
+      const lastSync = Number(localStorage.getItem('td_last_sync_v3') || 0);
+      if (lastSync) {
+        const d = new Date(lastSync);
+        document.getElementById('lastSyncText').textContent = `Đồng bộ lúc ${d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+      }
+    }
+
+    // =========================================================================
+    // HIỂN THỊ GIAO DIỆN & BỘ LỌC
+    // =========================================================================
+    function renderSourceSelectors() {
+      const select = document.getElementById('sourceSelect');
+      const chips = document.getElementById('sourceChips');
+      const footerDir = document.getElementById('footerDirectory');
+
+      select.innerHTML = `<option value="ALL">Tất cả 16 báo chính thống (${state.articles.length})</option>` +
+        OFFICIAL_SOURCES.map(s => `<option value="${s.id}" ${state.selectedSource === s.id ? 'selected' : ''}>${s.name} (${state.sourceStats[s.id] || 0})</option>`).join('');
+
+      chips.innerHTML = `<button class="source-chip ${state.selectedSource === 'ALL' ? 'active' : ''}" data-src="ALL">Tất cả báo <span class="source-count">${state.articles.length}</span></button>` +
+        OFFICIAL_SOURCES.map(s => `
+          <button class="source-chip ${state.selectedSource === s.id ? 'active' : ''}" data-src="${s.id}">
+            ${s.name} <span class="source-count">${state.sourceStats[s.id] || 0}</span>
+          </button>
+        `).join('');
+
+      footerDir.innerHTML = OFFICIAL_SOURCES.map(s => `
+        <a class="dir-link" href="${s.home}" target="_blank" rel="noopener noreferrer">
+          <span>${s.name}</span>
+          <span>↗</span>
+        </a>
+      `).join('');
+    }
+
+    function getFilteredArticles() {
+      return state.articles.filter(art => {
+        if (!isWithinMaxAge(art.pubTs)) return false;
+        if (state.onlyBookmarks && !state.bookmarks.includes(art.link)) return false;
+        if (state.selectedCat !== 'Tất cả' && art.category !== state.selectedCat) return false;
+        if (state.selectedSource !== 'ALL' && art.sourceId !== state.selectedSource) return false;
+        if (state.searchQuery) {
+          const q = state.searchQuery.toLowerCase();
+          const hit = art.title.toLowerCase().includes(q) ||
+                      art.description.toLowerCase().includes(q) ||
+                      art.sourceName.toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        return true;
+      });
+    }
+
+    function fallbackThumb(sourceName) {
+      const label = encodeURIComponent(sourceName || 'TÂM ĐIỂM');
+      return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="100%" height="100%" fill="%231f2937"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23f9fafb" font-family="Georgia,serif" font-size="30" font-weight="bold">${label}</text></svg>`;
+    }
+
+    function renderArticles() {
+      const list = getFilteredArticles();
+      const skeleton = document.getElementById('loadingSkeleton');
+      const hero = document.getElementById('heroSection');
+      const grid = document.getElementById('newsGrid');
+      const statsEl = document.getElementById('articleStats');
+      const headingEl = document.getElementById('feedHeading');
+
+      skeleton.style.display = 'none';
+      document.getElementById('bookmarkCount').textContent = state.bookmarks.length;
+
+      headingEl.textContent = state.onlyBookmarks
+        ? `Bài viết đã lưu (${list.length})`
+        : `${state.selectedCat === 'Tất cả' ? 'Tin tổng hợp mới nhất' : 'Chuyên mục: ' + state.selectedCat} (≤ 3 ngày)`;
+
+      statsEl.textContent = `Hiển thị ${list.length} bài viết hợp lệ trong 3 ngày qua`;
+
+      if (list.length === 0) {
+        hero.style.display = 'none';
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;background:var(--bg-surface);border:1px solid var(--border-color);padding:32px;border-radius:8px;text-align:center;">
+            <p style="font-size:16px;font-weight:700;margin-bottom:6px;">Không tìm thấy bài viết phù hợp</p>
+            <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">Thử đổi chuyên mục, chọn "Tất cả đầu báo" hoặc bấm Làm mới ngay để nạp dữ liệu mới nhất.</p>
+            <button class="btn btn-primary" onclick="resetFilters()">Đặt lại bộ lọc</button>
+          </div>
+        `;
+        return;
+      }
+
+      // Hero Section (Top 1 + 4 Sub + Top 5 Trending)
+      const mainArt = list[0];
+      const subArts = list.slice(1, 5);
+      const trendingArts = list.slice(0, 5);
+      const restArts = list.slice(5);
+
+      hero.style.display = 'grid';
+      hero.innerHTML = `
+        <article class="card">
+          <div class="card-img-wrap" onclick="openReaderByLink('${encodeURIComponent(mainArt.link)}')" style="cursor:pointer;">
+            <img class="card-img" src="${mainArt.image || fallbackThumb(mainArt.sourceName)}" onerror="this.src='${fallbackThumb(mainArt.sourceName)}'" alt="" />
+            <span class="card-badge">${mainArt.category}</span>
+          </div>
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="source-tag">${mainArt.sourceName}</span>
+              <span>${formatRelativeTime(mainArt.pubTs)}</span>
+            </div>
+            <h2 class="hero-title" onclick="openReaderByLink('${encodeURIComponent(mainArt.link)}')">${mainArt.title}</h2>
+            <p class="hero-excerpt">${mainArt.description}</p>
+            <div class="card-footer">
+              <a class="link-direct" href="${mainArt.link}" target="_blank" rel="noopener noreferrer">↗ Mở trang báo gốc</a>
+              <button class="btn btn-sm" onclick="toggleBookmark('${encodeURIComponent(mainArt.link)}')">${state.bookmarks.includes(mainArt.link) ? '★ Đã lưu' : '☆ Lưu bài'}</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="sub-list">
+          ${subArts.map(art => `
+            <article class="sub-item">
+              <img class="sub-thumb" src="${art.image || fallbackThumb(art.sourceName)}" onerror="this.src='${fallbackThumb(art.sourceName)}'" alt="" onclick="openReaderByLink('${encodeURIComponent(art.link)}')" style="cursor:pointer;" />
+              <div style="flex:1;min-width:0;">
+                <div class="meta-row">
+                  <span class="source-tag">${art.sourceName}</span>
+                  <span>${formatRelativeTime(art.pubTs)}</span>
+                </div>
+                <h3 class="sub-title" onclick="openReaderByLink('${encodeURIComponent(art.link)}')">${art.title}</h3>
+                <div style="margin-top:6px;">
+                  <a class="link-direct" href="${art.link}" target="_blank" rel="noopener noreferrer">↗ Đọc trên ${art.sourceName}</a>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+
+        <aside class="sidebar-box">
+          <div class="section-heading">
+            <span>Tiêu điểm nóng</span>
+            <span style="font-size:11px;color:var(--accent);">MỚI NHẤT</span>
+          </div>
+          <div class="rank-list">
+            ${trendingArts.map((art, i) => `
+              <div class="rank-item">
+                <span class="rank-num">${i + 1}</span>
+                <div>
+                  <div class="rank-title" onclick="openReaderByLink('${encodeURIComponent(art.link)}')">${art.title}</div>
+                  <div class="meta-row" style="margin-top:4px;">
+                    <span class="source-tag">${art.sourceName}</span>
+                    <span>${formatRelativeTime(art.pubTs)}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </aside>
+      `;
+
+      // Main Grid Cards
+      grid.innerHTML = restArts.map(art => `
+        <article class="card">
+          <div class="card-img-wrap" onclick="openReaderByLink('${encodeURIComponent(art.link)}')" style="cursor:pointer;">
+            <img class="card-img" loading="lazy" src="${art.image || fallbackThumb(art.sourceName)}" onerror="this.src='${fallbackThumb(art.sourceName)}'" alt="" />
+            <span class="card-badge">${art.category}</span>
+          </div>
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="source-tag">${art.sourceName}</span>
+              <span>${formatRelativeTime(art.pubTs)}</span>
+            </div>
+            <h3 class="card-title" onclick="openReaderByLink('${encodeURIComponent(art.link)}')">${art.title}</h3>
+            <p class="card-desc">${art.description}</p>
+            <div class="card-footer">
+              <a class="link-direct" href="${art.link}" target="_blank" rel="noopener noreferrer">↗ Đọc bài gốc</a>
+              <button class="btn btn-sm" onclick="toggleBookmark('${encodeURIComponent(art.link)}')">${state.bookmarks.includes(art.link) ? '★ Đã lưu' : '☆ Lưu'}</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      updateTicker();
+    }
+
+    function updateTicker() {
+      if (state.articles.length === 0) return;
+      const item = state.articles[state.tickerIndex % Math.min(12, state.articles.length)];
+      const el = document.getElementById('tickerText');
+      el.textContent = `[${item.sourceName}] ${item.title} (${formatRelativeTime(item.pubTs)})`;
+      el.onclick = () => openReaderByLink(encodeURIComponent(item.link));
+    }
+
+    // =========================================================================
+    // ĐỌC BÀI CHI TIẾT, LƯU BÀI & BÌNH LUẬN
+    // =========================================================================
+    window.openReaderByLink = function(encodedLink) {
+      const link = decodeURIComponent(encodedLink);
+      const art = state.articles.find(a => a.link === link);
+      if (!art) return;
+      state.currentArticle = art;
+
+      document.getElementById('modalSource').textContent = art.sourceName;
+      document.getElementById('modalTime').textContent = `${new Date(art.pubTs).toLocaleString('vi-VN')} • ${formatRelativeTime(art.pubTs)}`;
+      document.getElementById('modalTitle').textContent = art.title;
+
+      const origBtn = document.getElementById('modalOriginalBtn');
+      const rawUrl = document.getElementById('modalRawUrl');
+      origBtn.href = art.link;
+      rawUrl.href = art.link;
+      rawUrl.textContent = art.link;
+
+      const img = document.getElementById('modalImage');
+      if (art.image) {
+        img.src = art.image;
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+
+      const contentEl = document.getElementById('modalContent');
+      contentEl.style.fontSize = state.fontSize + 'px';
+      contentEl.innerHTML = `
+        <p><strong>Tóm tắt từ ${art.sourceName}:</strong> ${art.description}</p>
+        <p style="font-size:14px;color:var(--text-secondary);font-family:var(--font-sans);">
+          Để bảo vệ bản quyền báo chí chính thống, nội dung toàn văn cùng hình ảnh/video gốc được hiển thị trực tiếp tại trang điện tử của <strong>${art.sourceName}</strong>. Bấm nút <em>"Đọc toàn văn trên trang báo gốc"</em> ở trên để mở ngay bài viết.
+        </p>
+      `;
+
+      updateModalBookmarkBtn();
+      renderComments();
+      document.getElementById('readerModal').classList.add('open');
+    };
+
+    function updateModalBookmarkBtn() {
+      if (!state.currentArticle) return;
+      const saved = state.bookmarks.includes(state.currentArticle.link);
+      document.getElementById('btnModalBookmark').textContent = saved ? '★ Đã lưu' : '🔖 Lưu bài';
+    }
+
+    window.toggleBookmark = function(encodedLink) {
+      const link = decodeURIComponent(encodedLink);
+      const idx = state.bookmarks.indexOf(link);
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast('Đã bỏ lưu bài viết');
+      } else {
+        state.bookmarks.push(link);
+        showToast('Đã lưu bài viết vào danh sách đọc sau');
+      }
+      localStorage.setItem('td_bookmarks_v2', JSON.stringify(state.bookmarks));
+      updateModalBookmarkBtn();
+      renderArticles();
+    };
+
+    function renderComments() {
+      if (!state.currentArticle) return;
+      const list = state.comments[state.currentArticle.link] || [];
+      const container = document.getElementById('commentList');
+      if (list.length === 0) {
+        container.innerHTML = `<p style="font-size:12.5px;color:var(--text-muted);margin-top:8px;">Chưa có ghi chú nào cho bài viết này.</p>`;
+        return;
+      }
+      container.innerHTML = list.map(c => `
+        <div class="comment-item">
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px;">${c.time}</div>
+          <div>${c.text}</div>
+        </div>
+      `).join('');
+    }
+
+    window.resetFilters = function() {
+      state.selectedCat = 'Tất cả';
+      state.selectedSource = 'ALL';
+      state.searchQuery = '';
+      state.onlyBookmarks = false;
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'Tất cả'));
+      renderSourceSelectors();
+      renderArticles();
+    };
+
+    // =========================================================================
+    // SỰ KIỆN TƯƠNG TÁC & BỘ ĐẾM 5 PHÚT
+    // =========================================================================
+    function initEvents() {
+      // Date in masthead
+      const now = new Date();
+      document.getElementById('todayDateText').textContent =
+        now.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }) +
+        ' • 16 Báo Chính Thống • Cập nhật mỗi 5 phút';
+
+      // Theme toggle
+      const savedTheme = localStorage.getItem('td_theme_v2') || 'light';
+      if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('btnThemeToggle').textContent = '☀️ Giao diện sáng';
+      }
+      document.getElementById('btnThemeToggle').onclick = () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('td_theme_v2', next);
+        document.getElementById('btnThemeToggle').textContent = next === 'dark' ? '☀️ Giao diện sáng' : '🌙 Giao diện tối';
+      };
+
+      // Category tabs
+      document.getElementById('categoryTabs').onclick = (e) => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        state.onlyBookmarks = false;
+        state.selectedCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderArticles();
+      };
+
+      // Source select & chips
+      document.getElementById('sourceSelect').onchange = (e) => {
+        state.selectedSource = e.target.value;
+        renderSourceSelectors();
+        renderArticles();
+      };
+      document.getElementById('sourceChips').onclick = (e) => {
+        const chip = e.target.closest('.source-chip');
+        if (!chip) return;
+        state.selectedSource = chip.dataset.src;
+        renderSourceSelectors();
+        renderArticles();
+      };
+
+      // Search input
+      document.getElementById('searchInput').oninput = (e) => {
+        state.searchQuery = e.target.value.trim();
+        renderArticles();
+      };
+
+      // Bookmarks button
+      document.getElementById('btnBookmarks').onclick = () => {
+        state.onlyBookmarks = !state.onlyBookmarks;
+        showToast(state.onlyBookmarks ? 'Đang xem danh sách bài đã lưu' : 'Quay lại tất cả tin tức');
+        renderArticles();
+      };
+
+      // Refresh now
+      document.getElementById('btnRefreshNow').onclick = () => syncAllFeeds(true);
+
+      // Reader modal controls
+      document.getElementById('btnCloseModal').onclick = () => document.getElementById('readerModal').classList.remove('open');
+      document.getElementById('readerModal').onclick = (e) => {
+        if (e.target.id === 'readerModal') document.getElementById('readerModal').classList.remove('open');
+      };
+      document.getElementById('btnFontPlus').onclick = () => {
+        state.fontSize = Math.min(23, state.fontSize + 1.5);
+        document.getElementById('modalContent').style.fontSize = state.fontSize + 'px';
+      };
+      document.getElementById('btnFontMinus').onclick = () => {
+        state.fontSize = Math.max(13.5, state.fontSize - 1.5);
+        document.getElementById('modalContent').style.fontSize = state.fontSize + 'px';
+      };
+      document.getElementById('btnModalBookmark').onclick = () => {
+        if (state.currentArticle) toggleBookmark(encodeURIComponent(state.currentArticle.link));
+      };
+      document.getElementById('btnCopyLink').onclick = () => {
+        if (!state.currentArticle) return;
+        navigator.clipboard?.writeText(state.currentArticle.link);
+        showToast('Đã sao chép đường dẫn bài báo gốc!');
+      };
+      document.getElementById('btnAddComment').onclick = () => {
+        if (!state.currentArticle) return;
+        const input = document.getElementById('commentInput');
+        const text = input.value.trim();
+        if (!text) return;
+        const key = state.currentArticle.link;
+        state.comments[key] = state.comments[key] || [];
+        state.comments[key].unshift({ text, time: new Date().toLocaleString('vi-VN') });
+        localStorage.setItem('td_comments_v2', JSON.stringify(state.comments));
+        input.value = '';
+        renderComments();
+        showToast('Đã lưu ghi chú');
+      };
+
+      // Sources directory modal
+      document.getElementById('btnManageSources').onclick = () => {
+        const listEl = document.getElementById('sourcesStatusList');
+        listEl.innerHTML = OFFICIAL_SOURCES.map(s => `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--border-color);border-radius:6px;gap:10px;">
+            <div>
+              <strong>${s.name}</strong>
+              <div style="font-size:12px;color:var(--text-muted);">${s.home} • ${state.sourceStats[s.id] || 0} tin mới</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" onclick="filterBySourceFromModal('${s.id}')">Lọc tin</button>
+              <a class="btn btn-sm btn-primary" href="${s.home}" target="_blank" rel="noopener noreferrer">↗ Trang chủ</a>
+            </div>
+          </div>
+        `).join('');
+        document.getElementById('sourcesModal').classList.add('open');
+      };
+      document.getElementById('btnCloseSources').onclick = () => document.getElementById('sourcesModal').classList.remove('open');
+      document.getElementById('sourcesModal').onclick = (e) => {
+        if (e.target.id === 'sourcesModal') document.getElementById('sourcesModal').classList.remove('open');
+      };
+
+      window.addEventListener('online', updateNetworkUI);
+      window.addEventListener('offline', updateNetworkUI);
+
+      // 1-second timer for 5-minute countdown & ticker rotation
+      setInterval(() => {
+        state.countdown--;
+        if (state.countdown <= 0) {
+          state.countdown = REFRESH_INTERVAL_SEC;
+          syncAllFeeds(false);
+        }
+        const mins = String(Math.floor(state.countdown / 60)).padStart(2, '0');
+        const secs = String(state.countdown % 60).padStart(2, '0');
+        document.getElementById('countdownText').textContent = `${mins}:${secs}`;
+        const pct = (state.countdown / REFRESH_INTERVAL_SEC) * 100;
+        document.getElementById('refreshProgress').style.width = pct + '%';
+
+        if (state.countdown % 6 === 0) {
+          state.tickerIndex++;
+          updateTicker();
+        }
+      }, 1000);
+    }
+
+    window.filterBySourceFromModal = function(srcId) {
+      state.selectedSource = srcId;
+      document.getElementById('sourcesModal').classList.remove('open');
+      renderSourceSelectors();
+      renderArticles();
+    };
+
+    // Start app
+    initEvents();
+    const initialCached = JSON.parse(localStorage.getItem('td_cached_articles_v3') || '[]').filter(a => isWithinMaxAge(a.pubTs));
+    if (initialCached.length > 0) {
+      state.articles = initialCached;
+      state.sourceStats = JSON.parse(localStorage.getItem('td_cached_stats_v3') || '{}');
+      renderSourceSelectors();
+      renderArticles();
+    }
+    syncAllFeeds(false);
+  </script>
+</body>
+</html>
